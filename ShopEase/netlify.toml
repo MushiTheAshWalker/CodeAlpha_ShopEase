@@ -1,0 +1,11 @@
+# Netlify hosts the frontend (the public/ folder).
+[build]
+  command = "node scripts/build-netlify.js"
+  publish = "public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"

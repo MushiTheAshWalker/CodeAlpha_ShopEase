@@ -1,0 +1,21 @@
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#faf7f0','primaryBorderColor':'#1f4d3a','primaryTextColor':'#24272a','lineColor':'#1f4d3a','clusterBkg':'#ffffff','clusterBorder':'#d8c7a8','edgeLabelBackground':'#ffffff','fontSize':'16px'},'flowchart':{'nodeSpacing':30,'rankSpacing':28,'wrappingWidth':340}}}%%
+flowchart LR
+  subgraph A["PART 1: On your computer"]
+    direction TB
+    a1["1. Install Node.js, MySQL, VS Code, Git"] --> a2["2. Unzip, open in VS Code"]
+    a2 --> a3["3. npm install<br/>npm run setup"]
+    a3 --> a4["4. Fill DB_PASSWORD and<br/>ADMIN_PASSWORD in .env"]
+    a4 --> a5["5. npm run db:setup<br/>npm run dev"]
+    a5 --> a6["6. Test at localhost:3000"]
+  end
+  subgraph B["PART 2: Online"]
+    direction TB
+    b1["7. GitHub: push the code"] --> b2["8. Railway: add MySQL and a Bucket"]
+    b2 --> b3["9. Fill .env.online, then<br/>npm run db:setup:online<br/>npm run publish:online"]
+    b3 --> b4["10. Resend: create API key"]
+    b4 --> b5["11. Render: deploy backend<br/>with the variables"]
+    b5 --> b6["12. Netlify: deploy frontend<br/>with BACKEND_URL"]
+    b6 --> b7["13. Render: set SITE_URL to the<br/>Netlify address, redeploy"]
+    b7 --> b8(["14. Test: order, email, image upload"])
+  end
+  A -- "works locally" --> B

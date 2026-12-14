@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.online
+public/_redirects
+public/vendor/
+*.log
+.DS_Store
+uploads/*
+!uploads/products/
+uploads/products/*
+!uploads/products/.gitkeep

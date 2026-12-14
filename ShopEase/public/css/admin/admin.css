@@ -1,0 +1,28 @@
+.admin { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+.admin:has(#sidebar:empty) { grid-template-columns: minmax(0, 1fr); }
+#sidebar:empty { display: none; }
+.sidebar { background: var(--charcoal); color: #d9d6cf; padding: 22px 14px; height: 100%; display: flex; flex-direction: column; gap: 4px; }
+.sidebar strong { color: var(--white); font-family: var(--font-heading); font-size: 20px; padding: 0 10px 14px; }
+.sidebar a, .sidebar button { padding: 8px 10px; border-radius: var(--radius); text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.theme-toggle::before { content: "Dark mode"; }
+:root[data-theme="dark"] .theme-toggle::before { content: "Light mode"; }
+.sidebar a:hover, .sidebar button:hover, .sidebar a.active { background: var(--forest); color: var(--white); }
+.admin-main { padding: 26px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stats .panel strong { display: block; font-size: 22px; }
+.chart { display: flex; align-items: stretch; gap: 6px; height: 190px; }
+.bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 10px; color: var(--muted); min-width: 0; }
+.bar i { display: block; background: var(--forest); min-height: 2px; margin-bottom: 4px; }
+.image-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.image-item { border: 1px solid var(--line); padding: 8px; display: grid; gap: 8px; background: var(--surface); }
+.image-item img, .previews img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+.thumb { width: 90px; height: 90px; object-fit: cover; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 800px) {
+  .admin { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .sidebar { flex-direction: row; overflow-x: auto; padding: 10px; white-space: nowrap; height: auto; }
+  .sidebar strong { padding: 6px 10px; font-size: 16px; }
+  .admin-main { padding: 14px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
