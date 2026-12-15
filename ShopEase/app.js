@@ -26,6 +26,12 @@ api.get('/health', async (req, res) => {
   await query('SELECT 1');
   res.json({ status: 'ok' });
 });
+api.get('/ping', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'ShopEase backend is running!'
+  });
+});
 api.use(sameOrigin, express.json({ limit: '100kb' }), cookieParser(), (req, res, next) => {
   req.body = req.body || {};
   next();

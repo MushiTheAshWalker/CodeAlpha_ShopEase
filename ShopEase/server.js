@@ -10,12 +10,7 @@ if (config.jwtSecret.length < 32) {
 const app = require('./app');
 
 // Render health check endpoint
-app.get('/api/ping', (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: 'ShopEase backend is running!'
-  });
-});
+
 
 app.listen(config.port, (error) => {
   if (error) {
