@@ -8,7 +8,7 @@ const developer = {
   title: 'Full-stack web developer',
   // Optional photo. Put your picture in public/images/ (for example me.jpg) and write '/images/me.jpg'.
   // Leave it empty ('') to show your initials instead.
-  photo: '',
+  photo: '/images/me.jpg',
   location: 'Dhaka, Bangladesh',
   bio: 'Write two or three sentences about yourself here: what you study or do, and why you built ShopEaseI am an aspiring Full-Stack Developer with a passion for building modern, responsive, and user-friendly web applications. I enjoy working on both frontend and backend technologies, turning creative ideas into functional digital experiences. As a beginner in full-stack development, I am continuously learning, exploring new technologies, and improving my skills to become a professional developer.',
   skills: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'MySQL'],
