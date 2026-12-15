@@ -7,7 +7,7 @@ function header(store, categories) {
   const s = store.settings;
   return html`<div class="announce"><div class="container">
       <div><span>${s.announcement_shipping}</span><span>${s.announcement_returns}</span></div>
-      <nav><a href="/pages/order-tracking.html">Track Order</a><a href="/pages/info.html#support">Customer Support</a></nav>
+      <nav><a href="/pages/order-tracking.html">Track Order</a><a href="/pages/info.html#support">Customer Support</a><a href="/pages/about.html">About</a></nav>
     </div></div>
     <header class="header">
       <div class="container header-main">
@@ -45,6 +45,7 @@ function footer(s) {
         <li><a href="/pages/info.html#returns">Returns and Refunds</a></li>
       </ul></div>
       <div><h3>Company</h3><ul>
+        <li><a href="/pages/about.html">About the developer</a></li>
         <li><a href="/pages/info.html#privacy">Privacy Policy</a></li>
         <li><a href="/pages/info.html#terms">Terms and Conditions</a></li>
         ${social.filter(([, url]) => url).map(([name, url]) => html`<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`)}

@@ -35,6 +35,7 @@ router.get('/shipments', store.listShipments);
 
 router.get('/customers', store.listCustomers);
 router.put('/customers/:id', store.setCustomerActive);
+router.post('/customers/:id/reset-password', store.resetCustomerPassword);
 router.put('/settings', store.saveSettings);
 
 module.exports = router;

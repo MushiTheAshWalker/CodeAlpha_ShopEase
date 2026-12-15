@@ -1,4 +1,6 @@
 // Admin: dashboard numbers, orders, shipments, customers and settings.
+const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const { query } = require('../config/database');
 const { changeStatus, STATUSES } = require('../services/orderService');
 const { getOrderDetails } = require('../services/trackingService');
@@ -113,6 +115,19 @@ exports.setCustomerActive = async (req, res) => {
   const result = await query("UPDATE users SET is_active = ? WHERE id = ? AND role = 'customer'", [v.flag(req.body.is_active), v.id(req.params.id)]);
   if (!result.affectedRows) throw new v.ApiError(404, 'Customer not found');
   res.json({ ok: true });
+};
+
+// "Forgot password" without email: the admin makes a random temporary password,
+// tells the customer, and the customer changes it in My account.
+// Letters that look alike (0/O, 1/l/I) are left out so it is easy to read out.
+const TEMP_CHARS = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+exports.resetCustomerPassword = async (req, res) => {
+  const id = v.id(req.params.id);
+  const temporary = Array.from({ length: 10 }, () => TEMP_CHARS[crypto.randomInt(TEMP_CHARS.length)]).join('');
+  const result = await query("UPDATE users SET password_hash = ? WHERE id = ? AND role = 'customer'", [await bcrypt.hash(temporary, 12), id]);
+  if (!result.affectedRows) throw new v.ApiError(404, 'Customer not found');
+  res.set('Cache-Control', 'no-store');
+  res.json({ temporaryPassword: temporary }); // shown once to the admin, never stored in plain text
 };
 
 exports.saveSettings = async (req, res) => {

@@ -24,6 +24,7 @@ initPage(({ app }) => {
       <label>Password<input name="password" type="password" required ${registering && html`minlength="8"`} autocomplete="${registering ? 'new-password' : 'current-password'}"></label>
       <button class="btn">${registering ? 'Create account' : 'Log in'}</button>
     </form>
+    ${!registering && html`<p><a class="link" href="/pages/info.html#forgot-password">Forgot password?</a></p>`}
     <p>${registering ? 'Already have an account?' : 'New to ShopEase?'} <a class="link" href="/pages/${registering ? 'login' : 'register'}.html${query}">${registering ? 'Log in' : 'Create an account'}</a></p></div>`);
 
   onSubmit($('#auth'), async (data) => {
