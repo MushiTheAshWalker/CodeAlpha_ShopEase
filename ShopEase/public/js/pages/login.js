@@ -8,7 +8,7 @@ const registering = location.pathname.includes('/register');
 
 // Only follow "next" links that stay on this website.
 function nextPage() {
-  const url = new URL(params.get('next') || '/pages/account.html', location.origin);
+  const url = new URL(params.get('next') || '/', location.origin);
   return url.origin === location.origin ? url.href : '/';
 }
 
