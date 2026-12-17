@@ -3,6 +3,20 @@
 import { api } from '../api/client.js';
 
 const KEY = 'shopease_cart';
+const BOOT_KEY = 'shopease_boot';
+
+// A short-lived copy (this tab only) of who is logged in plus the shop's menu and settings.
+// Pages draw from it at once instead of waiting for the server on every click.
+export function readBoot() {
+  try { return JSON.parse(sessionStorage.getItem(BOOT_KEY)); } catch { return null; }
+}
+export function saveBoot(data) {
+  try { sessionStorage.setItem(BOOT_KEY, JSON.stringify(data)); } catch { /* private mode */ }
+}
+export function clearBoot() {
+  try { sessionStorage.removeItem(BOOT_KEY); } catch { /* private mode */ }
+}
+
 export const state = { user: null, wishlist: new Set() };
 
 function readLocal() {
@@ -35,7 +49,7 @@ export async function addToCart(productId, quantity = 1) {
   await setCart(items);
 }
 
-export const clearLocalCart = () => { cart = []; writeLocal(); };
+export const clearLocalCart = () => { cart = []; writeLocal(); clearBoot(); };
 
 // Runs once on every page.
 export async function loadSession() {
@@ -49,6 +63,7 @@ export async function loadSession() {
 
 // After login: combine the guest cart with the saved one.
 export async function mergeCartAfterLogin() {
+  clearBoot(); // the saved copy belongs to the old (logged-out) visitor
   const guest = getCart();
   const { items } = await api.get('/cart');
   const merged = new Map(items.map((i) => [i.productId, i.quantity]));

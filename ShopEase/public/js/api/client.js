@@ -7,12 +7,22 @@ async function request(method, path, body) {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
   }
-  const response = await fetch(`/api${path}`, options);
+  let response;
+  try {
+    response = await fetch(`/api${path}`, options);
+  } catch {
+    // No answer at all: the server is still starting, or the connection dropped.
+    const error = new Error('Cannot reach the server right now. Check your internet connection.');
+    error.status = 0;
+    error.transient = true;
+    throw error;
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const waking = [502, 503, 504].includes(response.status) && !data.error;
-    const error = new Error(waking ? 'The server is waking up. Wait a minute, then refresh the page.' : data.error || `Request failed (${response.status})`);
+    const error = new Error(waking ? 'The server is waking up. Please wait a moment.' : data.error || `Request failed (${response.status})`);
     error.status = response.status;
+    error.transient = waking; // pages use this to wait and try again by themselves
     throw error;
   }
   return data;
